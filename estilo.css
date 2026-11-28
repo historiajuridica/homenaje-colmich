@@ -1,0 +1,151 @@
+/* VOICE  occasion, warm and dignified: an anniversary homage
+   IDEA   a library shelf against a Pátzcuaro wall; each teacher is a cloth-bound volume with a gilt emblem
+   PICTURE the shelf on the home page; on each page, the teacher's emblem in a gilt medallion over their colour
+   COLOUR white wall, almagre wainscot, indigo anniversary band, gold; each teacher keeps a cloth colour
+   TYPE   EB Garamond (display) + Source Sans 3 (text)
+   LAYOUT bar with menu; home: title, shelf, countdown, founders, teachers; teacher: colour hero, text + sticky timeline */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16110f);--ink:light-dark(#1d1816,#eee5e0);--soft:light-dark(#5b514c,#b9aca5);--rule:light-dark(#e6dbd5,#3d302c);--vino:light-dark(#8f2335,#e893a0);--alm:light-dark(#a8361f,#7a2414);--ind:light-dark(#1f2a6b,#151b45);--plank:light-dark(#4a3428,#2a1d17);--plank-l:light-dark(#7a5a46,#4a352b);--gilt:#dcc285;--panel:light-dark(#faf6f3,#1e1815)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"EB Garamond",Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+a{color:var(--vino)}
+img{max-width:100%}
+.band{padding-block:clamp(32px,4.5vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.draft{background:var(--ink);color:var(--bg);font-size:14px;padding:7px max(5vw,16px);text-align:center}
+.pend{font-style:italic;color:var(--soft);border-bottom:1px dashed currentColor}
+.draft .pend{color:inherit}
+.saltar{position:absolute;left:-999px}.saltar:focus{left:16px;top:8px;z-index:20;background:var(--bg);padding:8px 12px}
+
+/* barra */
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);padding:10px max(5vw,16px)}
+.navin{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.marca{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}
+.marca b{display:block;font:600 21px/1.1 "EB Garamond",Georgia,serif}
+.marca small{display:block;font-size:13px;color:var(--soft)}
+.sello{width:44px;height:44px;flex:none}
+.sello circle{fill:var(--ind)}.sello .fino{fill:none;stroke:var(--gilt);stroke-width:1}
+.sello text{fill:var(--gilt);font:600 18px "EB Garamond",Georgia,serif}
+.menu{display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+.menu>a,.dd>summary{display:block;padding:10px 12px;min-height:44px;border-radius:6px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;cursor:pointer}
+.menu>a:hover,.dd>summary:hover,.menu>a[aria-current]{background:color-mix(in srgb,var(--alm) 10%,transparent);color:var(--alm)}
+.dd{position:relative}
+.dd>summary{list-style:none}.dd>summary::-webkit-details-marker{display:none}
+.dd>summary::after{content:"";display:inline-block;width:7px;height:7px;margin-left:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}
+.cae{position:absolute;right:0;top:calc(100% + 6px);min-width:270px;background:var(--bg);border:1px solid var(--rule);border-radius:8px;box-shadow:0 14px 30px -12px rgb(0 0 0 / .3);padding:6px;display:grid}
+.cae a{padding:10px 12px;border-radius:6px;color:var(--ink);text-decoration:none}
+.cae a:hover{background:var(--panel);color:var(--alm)}
+:focus-visible{outline:3px solid var(--alm);outline-offset:2px}
+
+/* portada */
+.top{padding-bottom:0}
+.top h1{font-size:clamp(34px,5vw,54px);max-width:24ch}
+.sub{font-size:19px;color:var(--soft);max-width:60ch;margin:14px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;background:var(--alm);color:#fff;text-decoration:none;font-weight:600}
+.btn.alt{background:transparent;color:var(--alm);box-shadow:inset 0 0 0 2px var(--alm)}
+.btn:hover{filter:brightness(1.08)}
+.wall{background:linear-gradient(var(--bg) 0 58%,var(--alm) 58%);padding:clamp(20px,3vw,36px) max(5vw,16px) 56px}
+.wall.corta .shelf{height:clamp(200px,24vw,280px)}
+.shelf{display:flex;align-items:flex-end;gap:clamp(3px,.8vw,8px);padding:0 clamp(4px,2vw,24px);height:clamp(270px,32vw,370px);position:relative}
+.shelf::after{content:"";position:absolute;left:0;right:0;bottom:-16px;height:16px;background:linear-gradient(var(--plank-l),var(--plank));border-radius:1px;box-shadow:0 6px 10px -6px rgb(0 0 0 / .35)}
+.spine{flex:1 1 0;max-width:112px;height:var(--h,100%);display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.2vw,14px);padding:10px 3px;color:var(--gilt);text-decoration:none;border-radius:2px 2px 0 0;background:linear-gradient(90deg,rgb(0 0 0 / .28),rgb(255 255 255 / .08) 22%,rgb(0 0 0 / 0) 50%,rgb(0 0 0 / .22)),var(--c);transition:transform .25s}
+.spine:hover,.spine:focus-visible{transform:translateY(-12px)}
+.spine .bands{width:100%;height:9px;border-block:1px solid var(--gilt);opacity:.85;flex:none}
+.spine svg{width:min(72%,54px);aspect-ratio:1;flex:none}
+.spine b{flex:1;writing-mode:vertical-rl;transform:rotate(180deg);font:500 clamp(13px,1.5vw,18px)/1 "EB Garamond",Georgia,serif;letter-spacing:.06em;white-space:nowrap;overflow:hidden}
+.spine i{flex:none;font:600 12px/1 "EB Garamond",Georgia,serif;font-style:normal;letter-spacing:.08em;padding:6px 5px;border:1px solid var(--gilt);background:rgb(0 0 0 / .25)}
+.shelf-note{color:#fbeee6;margin:28px 0 0;font-size:14px}
+.em{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.count{background:var(--ind);color:#f4efe6}
+.cnt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.cnt .big{font:600 clamp(64px,11vw,132px)/.9 "EB Garamond",Georgia,serif;color:var(--gilt);font-variant-numeric:tabular-nums}
+.cnt h2{font-size:clamp(28px,3.6vw,42px);color:#fff}
+.cnt p{margin:8px 0 0;max-width:62ch;color:#d9d6ea}
+.cnt .k{margin:0 0 6px;color:var(--gilt);font-size:17px}
+.sec{font-size:clamp(30px,3.6vw,42px)}
+.lead{max-width:70ch;color:var(--soft);margin:10px 0 28px}
+.tinte{background:var(--panel)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;padding:20px;border-radius:10px;background:var(--bg);border:1px solid var(--rule);color:var(--ink);text-decoration:none;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 26px -16px color-mix(in srgb,var(--c) 80%,transparent)}
+.card b{display:block;font:600 24px/1.1 "EB Garamond",Georgia,serif;color:color-mix(in srgb,var(--c) 75%,var(--ink))}
+.card small{display:block;color:var(--soft);font-size:14px;margin:4px 0 8px}
+.card .ct>span{display:block;font-size:15px;color:var(--soft)}
+.medal{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:var(--c);color:var(--gilt);box-shadow:inset 0 0 0 3px var(--c),inset 0 0 0 4px var(--gilt);flex:none}
+.medal svg{width:44px;height:44px}
+.acceso{display:block;padding:28px;border-radius:10px;background:var(--ind);color:#fff;text-decoration:none}
+.acceso.alm{background:var(--alm)}
+.acceso b{display:block;font:600 30px/1.1 "EB Garamond",Georgia,serif;color:var(--gilt)}
+.acceso span{display:block;margin-top:8px;color:#f1ebe6}
+.acceso:hover{filter:brightness(1.1)}
+
+/* ficha */
+.hero{background:linear-gradient(120deg,var(--c),color-mix(in srgb,var(--c) 70%,#000));color:#fff;padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.heroin{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.medal.grande{width:clamp(120px,16vw,190px);height:clamp(120px,16vw,190px);background:color-mix(in srgb,var(--c) 80%,#000);box-shadow:inset 0 0 0 6px color-mix(in srgb,var(--c) 80%,#000),inset 0 0 0 7.5px var(--gilt)}
+.medal.grande svg{width:58%;height:58%;stroke-width:1.3}
+.rol{margin:0 0 6px;color:var(--gilt);font-size:17px}
+.hero h1{font-size:clamp(36px,5vw,58px)}
+.grado{margin:8px 0 0;font-size:18px;color:#f3ece8}
+.datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px 28px;margin:22px 0 0}
+.datos dt{font-size:13px;color:var(--gilt)}
+.datos dd{margin:2px 0 0;font-size:15px}
+.hero .pend{color:#f3ece8}
+.ficha{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:clamp(28px,5vw,64px);align-items:start}
+.cuerpo h2,.crono h2{font-size:28px;margin:34px 0 12px}
+.cuerpo h2:first-child,.crono h2:first-child{margin-top:0}
+.cuerpo p{margin:0 0 14px;max-width:68ch}
+.obra{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px}
+.vol{display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:150px;padding:16px;border-radius:4px;color:#fff;background:linear-gradient(90deg,rgb(0 0 0 / .25),rgb(255 255 255 / .06) 12%,rgb(0 0 0 / 0) 30%),var(--c);box-shadow:inset 0 0 0 6px var(--c),inset 0 0 0 7px var(--gilt)}
+.vt{font:500 17px/1.25 "EB Garamond",Georgia,serif}
+.vt em{font-style:normal}
+.va{color:var(--gilt);font:600 18px "EB Garamond",Georgia,serif}
+.vacio{padding:16px 18px;border:1px dashed var(--rule);border-radius:8px;color:var(--soft)}
+.src{font-size:14px;color:var(--soft);padding-left:20px;margin:0}
+.src li{margin-bottom:6px;overflow-wrap:anywhere}
+.crono{position:sticky;top:96px;padding:24px;border-radius:10px;background:color-mix(in srgb,var(--c,var(--ind)) 8%,var(--bg))}
+.crono ol{list-style:none;margin:0;padding:0;border-left:2px solid color-mix(in srgb,var(--c,var(--ind)) 45%,transparent)}
+.crono li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:0 0 14px 16px;position:relative;font-size:15px}
+.crono li::before{content:"";position:absolute;left:-6px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--c,var(--ind));box-shadow:0 0 0 2px var(--bg)}
+.ya{font:600 17px/1.3 "EB Garamond",Georgia,serif;color:color-mix(in srgb,var(--c,var(--ind)) 80%,var(--ink));white-space:nowrap}
+.pasos{background:var(--panel)}
+.pasosin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pasosin a{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;align-items:center;padding:16px 20px;border-radius:10px;background:var(--bg);border:1px solid var(--rule);text-decoration:none;color:var(--ink)}
+.pasosin a.sig{text-align:right;grid-template-columns:minmax(0,1fr) auto}
+.pasosin small{grid-column:1/-1;color:var(--soft);font-size:13px}
+.pasosin svg{width:40px;height:40px;color:var(--c)}
+.pasosin a.sig svg{order:2}
+.pasosin b{font:600 20px/1.15 "EB Garamond",Georgia,serif}
+.pasoslista{padding-left:22px;max-width:68ch}.pasoslista li{margin-bottom:12px}
+.mini{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.mini a{display:flex;align-items:center;gap:10px;padding:6px;border-radius:6px;color:var(--ink);text-decoration:none}
+.mini a:hover{background:var(--bg)}
+.mini svg{width:28px;height:28px;color:var(--c);flex:none}
+
+.pie{background:var(--ind);color:#d9d6ea;font-size:15px}
+.piein{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.piein>div:first-child{display:flex;gap:14px;align-items:flex-start}
+.pie b{color:#fff}.pie a{color:var(--gilt)}
+.pie p{margin:0 0 8px}
+
+@media(max-width:860px){.ficha{grid-template-columns:minmax(0,1fr)}.crono{position:static}}
+@media(max-width:760px){.grid2,.piein,.pasosin{grid-template-columns:minmax(0,1fr)}.menu{width:100%}.cae{left:0;right:auto;min-width:min(290px,88vw)}}
+@media(max-width:600px){.cnt{grid-template-columns:minmax(0,1fr);gap:8px}.heroin{grid-template-columns:minmax(0,1fr)}.spine i{display:none}.spine{padding:8px 1px}.spine b{font-size:12px;letter-spacing:.02em}.card{grid-template-columns:minmax(0,1fr)}.marca b{font-size:19px}.menu>a,.dd>summary{padding:10px 9px}}
+@media(max-width:600px){.obra{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.vol{min-height:130px;padding:12px}.vt{font-size:15px}}
+.medal.foto{position:relative;overflow:visible}
+.medal img{width:100%;height:100%;object-fit:cover;border-radius:50%;padding:4px;display:block}
+.medal.grande.foto img{padding:7px}
+.insignia{position:absolute;right:2%;bottom:2%;width:30%;height:30%;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 85%,#000);box-shadow:0 0 0 2px var(--gilt);color:var(--gilt)}
+.insignia svg{width:62%!important;height:62%!important}
+.cred{margin:16px 0 0;font-size:13px;color:#e9e1dc}
+.cred .pend{color:#e9e1dc}
+.cae .sub{padding:12px 12px 4px;font-size:13px;color:var(--soft);border-top:1px solid var(--rule);margin-top:4px}
+.cae{max-height:min(70vh,560px);overflow-y:auto}
+.wall.paso{background:linear-gradient(var(--bg) 0 58%,var(--ind) 58%);padding-bottom:40px}
+#paso{padding-bottom:8px}
+.wall.paso{padding-top:8px}
