@@ -149,3 +149,6 @@ img{max-width:100%}
 .wall.paso{background:linear-gradient(var(--bg) 0 58%,var(--ind) 58%);padding-bottom:40px}
 #paso{padding-bottom:8px}
 .wall.paso{padding-top:8px}
+.numero{text-align:center}
+.numero .k{margin:10px 0 0}
+@media(max-width:600px){.numero{text-align:left}}
