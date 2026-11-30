@@ -157,3 +157,5 @@ img{max-width:100%}
 .cnt{grid-template-columns:auto auto minmax(0,1fr)}
 .emb50{width:clamp(130px,16vw,190px);height:auto;display:block}
 @media(max-width:600px){.cnt{grid-template-columns:minmax(0,1fr);justify-items:start}.emb50{width:130px}}
+/* líneas académicas en las tarjetas */
+.card .ct>.lin{margin-top:12px;padding-top:10px;border-top:1px solid var(--rule);font-size:14px;line-height:1.45;color:color-mix(in srgb,var(--c) 70%,var(--ink))}
