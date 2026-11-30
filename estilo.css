@@ -152,3 +152,8 @@ img{max-width:100%}
 .numero{text-align:center}
 .numero .k{margin:10px 0 0}
 @media(max-width:600px){.numero{text-align:left}}
+/* emblema del 50 aniversario */
+.sello{width:52px;height:52px;flex:none}
+.cnt{grid-template-columns:auto auto minmax(0,1fr)}
+.emb50{width:clamp(130px,16vw,190px);height:auto;display:block}
+@media(max-width:600px){.cnt{grid-template-columns:minmax(0,1fr);justify-items:start}.emb50{width:130px}}
